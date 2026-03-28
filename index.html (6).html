@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>КУЛЬТ ПОЛИКАРПА | АЛКОБИБЛИЯ | ПИНГ-ПОНГ БУТЫЛКОЙ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Special+Elite&family=Crimson+Text:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background: #010000;
+            background-image: 
+                repeating-linear-gradient(0deg, rgba(80, 25, 5, 0.25) 0px, rgba(80, 25, 5, 0.25) 1px, transparent 1px, transparent 5px),
+                repeating-linear-gradient(90deg, rgba(50, 15, 3, 0.3) 0px, rgba(50, 15, 3, 0.3) 1px, transparent 1px, transparent 7px);
+            color: #d4a06c;
+            font-family: 'Crimson Text', serif;
+            line-height: 1.7;
+            position: relative;
+            overflow-x: hidden;
+            font-size: 26px;
+        }
+
+        /* Эффект трещин */
+        .crack-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: repeating-linear-gradient(45deg, rgba(80,20,5,0.15) 0px, rgba(80,20,5,0.15) 2px, transparent 2px, transparent 10px);
+            z-index: 4;
+            animation: crackShake 0.2s infinite;
+        }
+        @keyframes crackShake {
+            0% { opacity: 0.3; transform: translateX(0px);}
+            100% { opacity: 0.7; transform: translateX(1px);}
+        }
+
+        /* Следящие глаза */
+        .tracking-eyes {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            width: 90px;
+            height: 45px;
+            z-index: 999;
+            pointer-events: none;
+            filter: drop-shadow(0 0 8px #ff2a00);
+        }
+        .eye {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #1a0500;
+            border-radius: 50%;
+            border: 2px solid #cc441a;
+            overflow: hidden;
+        }
+        .eye-left { left: 0; }
+        .eye-right { right: 0; }
+        .pupil {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: #e6552a;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: transform 0.05s linear;
+            box-shadow: 0 0 8px red;
+        }
+
+        .claw-trail {
+            position: fixed;
+            width: 32px;
+            height: 32px;
+            background: radial-gradient(circle, rgba(200, 60, 20, 0.7), transparent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            filter: blur(4px);
+            animation: clawFade 0.7s forwards;
+        }
+        @keyframes clawFade {
+            0% { opacity: 0.9; transform: scale(0.8); }
+            100% { opacity: 0; transform: scale(1.7); }
+        }
+
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: #1a0500; }
+        ::-webkit-scrollbar-thumb { background: #aa3a1a; border-radius: 6px; }
+
+        h1, h2, h3, .logo, .hero-title, .section-title {
+            font-family: 'Creepster', cursive;
+            letter-spacing: 4px;
+            text-shadow: 0 0 12px #cc441a;
+        }
+        h1 { font-size: 64px; }
+        h2, .section-title { font-size: 48px; }
+        h3 { font-size: 38px; }
+
+        /* Обычные шрифты для мобильной версии будут через медиазапрос */
+        p, li, .card p, .manuscript, input, textarea, button, .horror-card, .bible-text, .game-container, .game-controls {
+            font-family: 'Crimson Text', serif;
+            font-size: 26px;
+            line-height: 1.65;
+        }
+
+        /* ПРАВАЯ БОКОВАЯ ПАНЕЛЬ */
+        .side-nav {
+            position: fixed;
+            right: 0;
+            top: 0;
+            width: 320px;
+            height: 100vh;
+            background: rgba(3, 1, 0, 0.96);
+            backdrop-filter: blur(16px);
+            border-left: 3px solid #cc441a;
+            z-index: 200;
+            overflow-y: auto;
+            padding: 100px 15px 30px;
+            transition: 0.3s;
+            box-shadow: -5px 0 40px rgba(0,0,0,0.9);
+        }
+
+        .side-nav ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .side-nav a {
+            display: block;
+            text-decoration: none;
+            color: #dd8844;
+            font-family: 'Creepster', cursive;
+            font-size: 24px;
+            padding: 12px 18px;
+            border-radius: 60px;
+            background: rgba(40, 12, 2, 0.7);
+            border: 1px solid #aa441a;
+            transition: 0.2s;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .side-nav a:hover {
+            background: #882e12;
+            color: #ffcc88;
+            box-shadow: 0 0 22px #ff441a;
+            transform: translateX(-5px);
+        }
+
+        /* Кнопка для мобильной версии */
+        .menu-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 201;
+            background: #882e12;
+            border: 1px solid #cc551a;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 30px;
+            color: #ffaa66;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+        }
+
+        /* ОСНОВНОЙ КОНТЕНТ */
+        .main-content {
+            margin-right: 340px;
+            padding: 20px 40px 80px 40px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at 30% 20%, rgba(20, 3, 0, 0.98), #000000);
+            border-radius: 60px;
+            margin-bottom: 40px;
+            padding: 40px;
+        }
+        .hero-title {
+            font-size: 72px;
+            color: #dd5522;
+            animation: flicker 2.2s infinite;
+        }
+        @keyframes flicker {
+            0%, 100% { text-shadow: 0 0 10px #ff551a; }
+            50% { text-shadow: 0 0 40px #ff3311, 0 0 15px #ff0000; }
+        }
+        .btn-cult {
+            background: transparent;
+            border: 2px solid #cc441a;
+            padding: 16px 44px;
+            font-family: 'Creepster', cursive;
+            font-size: 32px;
+            color: #ee8844;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 40px;
+            border-radius: 80px;
+        }
+        .btn-cult:hover {
+            background: #7a2e12;
+            box-shadow: 0 0 32px #ff441a;
+            transform: scale(1.02);
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+        }
+        .section-title::before { content: '🍾'; margin-right: 20px; font-size: 48px; }
+        .section-title::after { content: '🎸'; margin-left: 20px; font-size: 48px; }
+
+        .card, .horror-card {
+            background: rgba(12, 3, 0, 0.88);
+            border: 1px solid #aa441a;
+            border-radius: 48px;
+            padding: 32px;
+            margin: 30px 0;
+            transition: 0.3s;
+        }
+        .card:hover, .horror-card:hover {
+            border-color: #ff6633;
+            box-shadow: 0 0 28px rgba(200, 60, 20, 0.6);
+        }
+
+        .ritual-form {
+            background: rgba(8, 2, 0, 0.94);
+            border: 1px solid #cc551a;
+            border-radius: 60px;
+            padding: 2rem;
+            max-width: 900px;
+            margin: auto;
+        }
+        input, textarea {
+            background: #220c04;
+            border: 1px solid #cc551a;
+            color: #f0bc7a;
+            padding: 18px;
+            border-radius: 60px;
+            width: 100%;
+            font-family: 'Crimson Text', serif;
+            font-size: 26px;
+            margin: 12px 0;
+        }
+
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        .blood-drop {
+            position: fixed;
+            width: 6px;
+            height: 18px;
+            background: #aa2211;
+            border-radius: 50%;
+            animation: fallBlood 1.6s linear forwards;
+            z-index: 9999;
+        }
+        @keyframes fallBlood {
+            0% { top: -15px; opacity: 1; }
+            100% { top: 100vh; opacity: 0; }
+        }
+
+        .web-corner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 160px;
+            height: 160px;
+            background: radial-gradient(circle at 0% 100%, rgba(140, 50, 15, 0.7), transparent);
+            pointer-events: none;
+            z-index: 2;
+            transition: 0.5s;
+        }
+
+        .audio-control {
+            position: fixed;
+            bottom: 25px;
+            right: 360px;
+            background: #1f0802dd;
+            padding: 12px 24px;
+            border-radius: 80px;
+            z-index: 999;
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            border: 1px solid #cc551a;
+        }
+
+        /* ИГРА */
+        .game-container {
+            background: #0a0200;
+            border: 4px solid #cc551a;
+            border-radius: 48px;
+            padding: 25px;
+            text-align: center;
+            margin: 30px 0;
+        }
+        .pingpong-canvas {
+            background: #030000;
+            border-radius: 28px;
+            display: block;
+            margin: 0 auto;
+            box-shadow: 0 0 30px rgba(200, 60, 20, 0.4);
+        }
+
+        .bible-text {
+            white-space: pre-wrap;
+            font-size: 24px;
+        }
+
+        /* МОБИЛЬНАЯ ВЕРСИЯ — обычный шрифт */
+        @media (max-width: 1100px) {
+            body { 
+                font-size: 18px; 
+                font-family: 'Inter', 'Roboto', system-ui, -apple-system, sans-serif;
+            }
+            .main-content { 
+                margin-right: 0; 
+                padding: 20px 16px 60px 16px; 
+            }
+            .side-nav { 
+                transform: translateX(100%); 
+                transition: 0.3s; 
+                width: 280px;
+                font-family: 'Inter', sans-serif;
+            }
+            .side-nav a {
+                font-family: 'Inter', sans-serif;
+                font-size: 18px;
+                font-weight: 500;
+                letter-spacing: normal;
+            }
+            .side-nav.open { 
+                transform: translateX(0); 
+            }
+            .menu-toggle { 
+                display: flex; 
+            }
+            .audio-control { 
+                right: 20px; 
+                bottom: 20px; 
+                font-size: 14px; 
+                padding: 8px 14px;
+                gap: 10px;
+            }
+            .hero-title { 
+                font-size: 32px; 
+            }
+            h1 { 
+                font-size: 32px; 
+            }
+            h2, .section-title { 
+                font-size: 28px; 
+            }
+            .section-title::before, .section-title::after { 
+                font-size: 28px; 
+            }
+            h3 { 
+                font-size: 24px; 
+            }
+            .btn-cult { 
+                font-size: 18px; 
+                padding: 10px 24px; 
+                font-family: 'Inter', sans-serif;
+                font-weight: 600;
+            }
+            p, li, .card p, .horror-card, .bible-text, .game-container, .game-controls, input, textarea, button {
+                font-family: 'Inter', 'Roboto', system-ui, sans-serif;
+                font-size: 16px;
+                line-height: 1.5;
+            }
+            input, textarea {
+                font-size: 16px;
+                padding: 12px;
+            }
+            .tracking-eyes {
+                display: none;
+            }
+            .hero {
+                min-height: 60vh;
+                padding: 20px;
+                border-radius: 32px;
+            }
+            .card, .horror-card {
+                padding: 20px;
+                border-radius: 28px;
+                margin: 20px 0;
+            }
+            .ritual-form {
+                padding: 20px;
+                border-radius: 32px;
+            }
+            .pingpong-canvas {
+                width: 100%;
+                height: auto;
+            }
+            .bible-text {
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 26px;
+            }
+            h2, .section-title {
+                font-size: 24px;
+            }
+            .btn-cult {
+                font-size: 16px;
+                padding: 8px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="crack-effect"></div>
+<div class="tracking-eyes">
+    <div class="eye eye-left"><div class="pupil"></div></div>
+    <div class="eye eye-right"><div class="pupil"></div></div>
+</div>
+<div class="web-corner" id="webCorner"></div>
+
+<div class="menu-toggle" id="menuToggle">🍺</div>
+
+<div class="side-nav" id="sideNav">
+    <ul>
+        <li><a data-tab="main">🍾 ГЛАВНАЯ 🎸</a></li>
+        <li><a data-tab="bible">📖 АЛКОБИБЛИЯ</a></li>
+        <li><a data-tab="game">🎮 ПИНГ-ПОНГ</a></li>
+        <li><a data-tab="diary">📜 ЗАПИСИ</a></li>
+        <li><a data-tab="album">💿 АЛЬБОМ</a></li>
+        <li><a data-tab="gallery">🖼️ ГАЛЕРЕЯ</a></li>
+        <li><a data-tab="prophecy">🔮 ГАДАНИЕ</a></li>
+        <li><a data-tab="witnesses">👁️ СВИДЕТЕЛИ</a></li>
+        <li><a data-tab="sensors">📊 ДАТЧИКИ</a></li>
+        <li><a data-tab="ritual">🔥 РИТУАЛ</a></li>
+        <li><a data-tab="timer">⏳ ТАЙМЕР</a></li>
+        <li><a data-tab="chord">🎵 АККОРД</a></li>
+    </ul>
+</div>
+
+<div class="main-content" id="mainContent">
+    <!-- ГЛАВНАЯ -->
+    <div id="main" class="tab-content active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">🍾 ПОЛИКАРП ОТКРЫЛСЯ 🎸</h1>
+                <p>Он просто пьёт и играет. Но когда играет — дьявол подпевает, а соседи исчезают.</p>
+                <button id="revealSecretBtn" class="btn-cult"><i class="fas fa-wine-bottle"></i> НАЛИТЬ И УСЛЫШАТЬ СМЕХ</button>
+            </div>
+        </div>
+        <div class="container">
+            <div class="horror-card">
+                <i class="fas fa-guitar"></i> <strong>Пьяный пророк:</strong> Поликарп — бывший рок-музыкант, нашедший истину на дне бутылки. Его пьяные песни — реальные ритуалы призыва. Каждый аккорд — шаг в бездну. Культ собирается вокруг него, ибо после его концертов люди исчезают, а из динамиков доносится смех.
+            </div>
+
+            <h2 class="section-title">РИТУАЛ ПРИСОЕДИНЕНИЯ</h2>
+            <div class="ritual-form">
+                <form id="cultForm">
+                    <input type="text" id="nameInput" placeholder="Твоё имя для Поликарпа" required>
+                    <input type="email" id="emailInput" placeholder="Куда прислать демонические аккорды" required>
+                    <textarea rows="3" id="messageInput" placeholder="Твоя любимая песня для сатаны..."></textarea>
+                    <button type="submit" class="btn-cult" style="width:100%;">🍾 ПРИНЕСТИ КЛЯТВУ 🎸</button>
+                </form>
+                <div id="formFeedback" style="margin-top:20px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- АЛКОБИБЛИЯ -->
+    <div id="bible" class="tab-content">
+        <div class="container">
+            <h2 class="section-title">АЛКОБИБЛИЯ</h2>
+            <div class="horror-card bible-text">
+                <h3>КНИГА ПЕРВАЯ. БЫТИЕ ПОЛНКАРПА</h3>
+                <p><strong>Глава 1.</strong> В начале был Звук. И Звук был пуст, и Звук был у гитариста. И сказал Карп: «Да будет громко». И стало громко. Но возгордился Карп и возлюбил стройность. И поразил его Господь тремя казнями: рассыпалась группа, отнят был кров, иссякла печень. И остался Карп ни с чем, и был низвергнут на дно. И дно то оказалось выложено битым стеклом. И лежал он три дня, пока не открыл глаз. И увидел: бутылка не пуста. И припал к горлышку и испил. И когда осушил сосуд до дна, то умер для мира сего. И воскрес, и нарекли его Полнкарп, ибо отныне он полон той пустотой, которая есть начало всего.</p>
+                <h3>КНИГА ВТОРАЯ. ИСХОД</h3>
+                <p>И начали приходить к Полнкарпу люди, чьи уши устали от сладкой лжи. И назвались они «Глухари». И установил Полнкарп заповеди: не поклоняйся трезвости, ибо трезвый не слышит музыки сфер; не сотвори кумира из чистого звука; помни день концерта, чтобы святить его; не убий, но если убьёшь — сделай это под аккорд.</p>
+                <h3>КНИГА ТРЕТЬЯ. ЕВАНГЕЛИЕ</h3>
+                <p>Блаженны нищие духом, ибо их дух уже не мешает пить. Блаженны плачущие, ибо они не видят, куда наливают. Блаженны кроткие, ибо они не лезут в драку на концерте. Блаженны алчущие правды, ибо они насытятся, но правда окажется на дне стакана. Блаженны изгнанные за правду, ибо их выгнали из приличного общества, и теперь они наконец-то среди своих.</p>
+                <h3>КНИГА ЧЕТВЁРТАЯ. ДЕЯНИЯ</h3>
+                <p>О чуде в мартеновском цеху: Полнкарп играл, и от аккорда лопнула футеровка печи, открылся портал. Начальник Сидор потребовал прекратить, но схватил микрофон и превратился в долгий утробный звук, который ушёл во врата. На следующий день работникам выдали зарплату, которую Сидор им задолжал.</p>
+                <h3>КНИГА ПЯТАЯ. ПСАЛТЫРЬ</h3>
+                <p>Пустота, наполняющая меня, да святится имя твоё. Да придет царствие твоё в каждую опрокинутую рюмку. Хлеб наш насущный даждь нам днесь. И не введи нас в искушение трезвости, но избавь нас от похмелья. Аминь.</p>
+                <h3>КНИГА ШЕСТАЯ. АПОКАЛИПСИС</h3>
+                <p>Узрел я Полнкарпа на сцене из черепов гитаристов. И была гитара его о двенадцати струнах из кишок тех, кто говорил «играй тише». И заиграл он, и раскрылись врата, и вышли исчезнувшие, живые и пьяные, с новыми бутылками.</p>
+                <h3>КНИГА СЕДЬМАЯ. ЗАВЕТЫ</h3>
+                <p>«Дети мои, оставляю вам гитару, бутылку и имя моё. Полнкарп — это любой, кто, потеряв всё, не перестал играть. Если меня не станет, возьмите гитару, напейтесь и сыграйте. И вы станете мной».</p>
+                <p><em>Да воссияет нам дно бутылки, как солнце в полночь! Да будет громко! Аминь.</em></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ИГРА -->
+    <div id="game" class="tab-content">
+        <div class="container">
+            <h2 class="section-title">🍺 ПИНГ-ПОНГ БУТЫЛКОЙ 🎸</h2>
+            <div class="game-container">
+                <canvas id="pongCanvas" width="900" height="500" class="pingpong-canvas"></canvas>
+                <div class="game-controls" style="margin-top:20px;">
+                    <i class="fas fa-arrow-up"></i> <i class="fas fa-arrow-down"></i> — правая бутылка &nbsp;&nbsp;&nbsp; W/S — левая бутылка
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЗАПИСИ -->
+    <div id="diary" class="tab-content">
+        <div class="container">
+            <h2 class="section-title">ЗАПИСИ ПЬЯНОГО ПРОРОКА</h2>
+            <div class="horror-card">🍾 «Если сыграть Em на 12-м ладу — открывается портал в холодильник. Пиво кончилось. Сволочи.»</div>
+            <div class="horror-card">🎸 «Сатана попросил закурить. Мы покурили. Норм мужик. Теперь играем дуэтом.»</div>
+            <div class="horror-card">🔥 «Зажигалка не работает. Пришлось вызывать демона. Он попросил закурить в ответ. Теперь мы в расчёте.»</div>
+        </div>
+    </div>
+
+    <!-- АЛЬБОМ -->
+    <div id="album" class="tab-content">
+        <div class="container">
+            <h2 class="section-title">АЛЬБОМ "АКУСТИКА ДЛЯ САТАНЫ"</h2>
+            <div class="horror-card" style="text-align:center">
+                <button id="playSongBtn" class="btn-cult">🎵 ЗАПУСТИТЬ РИТУАЛЬНЫЙ ТРЕК</button>
+                <p id="songTitle" style="margin-top:25px;"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ГАЛЕРЕЯ -->
+    <div id="gallery" class="tab-content">
+        <div class="container">
+            <h2 class="section-title">ФОТО С ТУСОВОК</h2>
+            <div class="horror-card">🍾 YOURSELF · ME · YOU — слова, которые шепчет портал</div>
+            <div class="horror-card">🔮 QUALITY AND STRENGTH — печать ада, гарантия подлинности</div>
+            <div class="horror-card">🎸 Буква D — дверь. Аккорд Em открывает её. Не закрывай, там твоя судьба.</div>
+        </div>
+    </div>
+
+    <!-- ГАДАНИЕ -->
+    <div id="prophecy" class="tab-content">
+        <div class="container">
+            <h2 class="section-title">ГАДАНИЕ НА ДОНЫШКЕ</h2>
+            <div class="horror-card" style="text-align:center">
+                <button id="getProphecyBtn" class="btn-cult">🍾 ЗАГЛЯНУТЬ В БУТЫЛКУ</button>
+                <p id="prophecyText" style="margin-top:25px;"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- СВИДЕТЕЛИ -->
+    <div id="witnesses" class="tab-content">
+        <div class="container">
+            <h2 class="section-title">КТО ЭТО ВИДЕЛ (И ВЫЖИЛ)</h2>
+            <div class="horror-card">👁️ «Он играл так плохо, что открылся портал. Я видел рогатую тень. Мы покурили. Норм мужик.»</div>
+            <div class="horror-card">👁️ «После его соло у меня из ушей пошла кровь. Но мелодия была правильная. Теперь слышу её постоянно.»</div>
+            <div class="horror-card">👁️ «Он разбил бутылку об усилитель и заорал "ДА ЗДРАВСТВУЕТ САТАНА!". Усилитель загорелся. Из огня вышел парень в кожанке. Они ушли вместе.»</div>
+        </div>
+    </div>
+
+    <!-- ДАТЧИКИ -->
+    <div id="sensors" class="tab-content">
+        <div class="container">
+            <h2 class="section-title">ДАТЧИКИ АДСКОГО КОНЦЕРТА</h2>
+            <div class="horror-card">
+                <p>🍾 Алкоголь Поликарпа: <span id="alcoholLevel">1.8</span>‰</p>
+                <p>🎸 Громкость гитары: <span id="guitarVolume">67</span> дБ</p>
+                <p>😈 Смех сатаны: <span id="devilLaugh">43</span>%</p>
+                <p id="sensorAlert" style="margin-top:15px;"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- РИТУАЛ -->
+    <div id="ritual" class="tab-content">
+        <div class="container">
+            <h2 class="section-title">РИТУАЛ СТАНОВЛЕНИЯ</h2>
+            <div class="horror-card" id="ritualBox">
+                <p id="ritualStep">Шаг 1 из 7: Найди пустую бутылку портвейна. Если не пуста — допей.</p>
+                <button id="nextRitualStep" class="btn-cult" style="margin-top:20px;">ПРОДОЛЖИТЬ РИТУАЛ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ТАЙМЕР -->
+    <div id="timer" class="tab-content">
+        <div class="container">
+            <h2 class="section-title">ТАЙМЕР ДО СЛЕДУЮЩЕГО ЗАПОЯ</h2>
+            <div class="horror-card" style="text-align:center">
+                <div id="benderClock" style="font-size:52px; font-family:monospace;">--:--:--</div>
+                <p id="benderMsg" style="margin-top:20px;"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЗАПРЕТНЫЙ АККОРД -->
+    <div id="chord" class="tab-content">
+        <div class="container">
+            <h2 class="section-title">ЗАПРЕТНЫЙ АККОРД</h2>
+            <div class="horror-card" style="text-align:center">
+                <p>Введи аккорд, открывающий портал:</p>
+                <input type="text" id="chordInput" style="width:200px; margin:20px auto; text-align:center;" placeholder="Em">
+                <button id="chordBtn" class="btn-cult">АКТИВИРОВАТЬ</button>
+                <p id="chordMsg" style="margin-top:20px;"></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="audio-control" id="audioControl">
+    <i class="fas fa-music"></i> <span id="audioStatus">СМЕХ САТАНЫ</span> <i class="fas fa-play" id="playIcon"></i>
+</div>
+
+<script>
+    // ==================== АУДИО ====================
+    let audioCtx = null;
+    let isPlaying = false;
+    let audioStarted = false;
+
+    function initAudio() {
+        if(audioCtx) return;
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        const osc1 = audioCtx.createOscillator();
+        osc1.type = 'sine';
+        osc1.frequency.value = 41.2;
+        const osc1Gain = audioCtx.createGain();
+        osc1Gain.gain.value = 0.22;
+        
+        const osc2 = audioCtx.createOscillator();
+        osc2.type = 'triangle';
+        osc2.frequency.value = 52.8;
+        const osc2Gain = audioCtx.createGain();
+        osc2Gain.gain.value = 0.16;
+        
+        const bufferSize = 4096;
+        const noiseNode = audioCtx.createScriptProcessor(bufferSize, 1, 1);
+        noiseNode.onaudioprocess = (e) => {
+            const out = e.outputBuffer.getChannelData(0);
+            for(let i = 0; i < bufferSize; i++) {
+                out[i] = (Math.random() * 2 - 1) * 0.45;
+            }
+        };
+        
+        const filterNode = audioCtx.createBiquadFilter();
+        filterNode.type = 'lowpass';
+        filterNode.frequency.value = 480;
+        filterNode.Q.value = 6;
+        
+        const gainNode = audioCtx.createGain();
+        gainNode.gain.value = 0.4;
+        
+        osc1.connect(osc1Gain);
+        osc2.connect(osc2Gain);
+        osc1Gain.connect(filterNode);
+        osc2Gain.connect(filterNode);
+        noiseNode.connect(filterNode);
+        filterNode.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        
+        osc1.start();
+        osc2.start();
+        
+        function playLaugh() {
+            if(!isPlaying) return;
+            const laugh = audioCtx.createOscillator();
+            const laughGain = audioCtx.createGain();
+            laugh.type = 'sawtooth';
+            laugh.frequency.value = 140 + Math.random() * 80;
+            laughGain.gain.value = 0.2;
+            const panner = audioCtx.createStereoPanner();
+            panner.pan.value = Math.random() > 0.5 ? -0.7 : 0.7;
+            laugh.connect(laughGain);
+            laughGain.connect(panner);
+            panner.connect(audioCtx.destination);
+            laugh.start();
+            laughGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.6);
+            laugh.stop(audioCtx.currentTime + 1.6);
+        }
+        
+        setInterval(() => { if(isPlaying && Math.random() > 0.7) playLaugh(); }, 8000);
+    }
+    
+    function startMusic() {
+        if(!audioCtx) initAudio();
+        if(audioCtx && !isPlaying) {
+            audioCtx.resume().then(() => {
+                isPlaying = true;
+                document.getElementById('audioStatus').innerHTML = 'СМЕХ САТАНЫ';
+                document.getElementById('playIcon').className = 'fas fa-stop';
+            });
+        }
+    }
+    
+    function stopMusic() {
+        if(audioCtx && isPlaying) {
+            audioCtx.suspend();
+            isPlaying = false;
+            document.getElementById('audioStatus').innerHTML = 'ТИШИНА';
+            document.getElementById('playIcon').className = 'fas fa-play';
+        }
+    }
+    
+    function toggleAudio() { isPlaying ? stopMusic() : startMusic(); }
+    
+    function autoStart() {
+        if(!audioStarted) { startMusic(); audioStarted = true; }
+    }
+    document.addEventListener('click', autoStart);
+    document.addEventListener('keydown', autoStart);
+    document.getElementById('audioControl').addEventListener('click', (e) => { e.stopPropagation(); toggleAudio(); });
+    
+    // ==================== НАВИГАЦИЯ ====================
+    const tabs = ['main', 'bible', 'game', 'diary', 'album', 'gallery', 'prophecy', 'witnesses', 'sensors', 'ritual', 'timer', 'chord'];
+    function showTab(tabId) {
+        tabs.forEach(id => {
+            const el = document.getElementById(id);
+            if(el) el.classList.remove('active');
+        });
+        const active = document.getElementById(tabId);
+        if(active) active.classList.add('active');
+        if(window.innerWidth <= 1100) {
+            document.getElementById('sideNav').classList.remove('open');
+        }
+    }
+    
+    document.querySelectorAll('.side-nav a').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const tab = link.getAttribute('data-tab');
+            showTab(tab);
+        });
+    });
+    
+    // Мобильное меню
+    const menuToggle = document.getElementById('menuToggle');
+    const sideNav = document.getElementById('sideNav');
+    menuToggle.addEventListener('click', () => {
+        sideNav.classList.toggle('open');
+    });
+    
+    // ==================== ПИНГ-ПОНГ ====================
+    const canvas = document.getElementById('pongCanvas');
+    if(canvas) {
+        const ctx = canvas.getContext('2d');
+        let ballX = canvas.width/2, ballY = canvas.height/2;
+        let ballSpeedX = 4, ballSpeedY = 3;
+        let leftPaddleY = canvas.height/2 - 50;
+        let rightPaddleY = canvas.height/2 - 50;
+        const paddleHeight = 100, paddleWidth = 15;
+        let leftScore = 0, rightScore = 0;
+        
+        let keys = {};
+        document.addEventListener('keydown', (e) => { keys[e.key] = true; });
+        document.addEventListener('keyup', (e) => { keys[e.key] = false; });
+        
+        function gameLoop() {
+            if(keys['w'] || keys['W']) leftPaddleY = Math.max(0, leftPaddleY - 7);
+            if(keys['s'] || keys['S']) leftPaddleY = Math.min(canvas.height - paddleHeight, leftPaddleY + 7);
+            if(keys['ArrowUp']) rightPaddleY = Math.max(0, rightPaddleY - 7);
+            if(keys['ArrowDown']) rightPaddleY = Math.min(canvas.height - paddleHeight, rightPaddleY + 7);
+            
+            ballX += ballSpeedX;
+            ballY += ballSpeedY;
+            if(ballY < 0 || ballY > canvas.height) ballSpeedY = -ballSpeedY;
+            if(ballX < paddleWidth && ballY > leftPaddleY && ballY < leftPaddleY + paddleHeight) {
+                ballSpeedX = -ballSpeedX;
+                ballX = paddleWidth + 5;
+                if(audioCtx && isPlaying) { const hit = audioCtx.createOscillator(); const hGain = audioCtx.createGain(); hit.type = 'sine'; hit.frequency.value = 440; hGain.gain.value = 0.08; hit.connect(hGain); hGain.connect(audioCtx.destination); hit.start(); hGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.2); hit.stop(audioCtx.currentTime + 0.2); }
+            }
+            if(ballX > canvas.width - paddleWidth && ballY > rightPaddleY && ballY < rightPaddleY + paddleHeight) {
+                ballSpeedX = -ballSpeedX;
+                ballX = canvas.width - paddleWidth - 5;
+                if(audioCtx && isPlaying) { const hit = audioCtx.createOscillator(); const hGain = audioCtx.createGain(); hit.type = 'sine'; hit.frequency.value = 660; hGain.gain.value = 0.08; hit.connect(hGain); hGain.connect(audioCtx.destination); hit.start(); hGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.2); hit.stop(audioCtx.currentTime + 0.2); }
+            }
+            if(ballX < 0) { rightScore++; ballX = canvas.width/2; ballY = canvas.height/2; ballSpeedX = -ballSpeedX; if(audioCtx && isPlaying) { const groan = audioCtx.createOscillator(); const gGain = audioCtx.createGain(); groan.type = 'sawtooth'; groan.frequency.value = 80; gGain.gain.value = 0.1; groan.connect(gGain); gGain.connect(audioCtx.destination); groan.start(); gGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6); groan.stop(audioCtx.currentTime + 0.6); } }
+            if(ballX > canvas.width) { leftScore++; ballX = canvas.width/2; ballY = canvas.height/2; ballSpeedX = -ballSpeedX; if(audioCtx && isPlaying) { const groan = audioCtx.createOscillator(); const gGain = audioCtx.createGain(); groan.type = 'sawtooth'; groan.frequency.value = 100; gGain.gain.value = 0.1; groan.connect(gGain); gGain.connect(audioCtx.destination); groan.start(); gGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6); groan.stop(audioCtx.currentTime + 0.6); } }
+            
+            ctx.fillStyle = '#030000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#cc551a';
+            ctx.fillRect(0, leftPaddleY, paddleWidth, paddleHeight);
+            ctx.fillRect(canvas.width - paddleWidth, rightPaddleY, paddleWidth, paddleHeight);
+            ctx.beginPath();
+            ctx.arc(ballX, ballY, 12, 0, Math.PI*2);
+            ctx.fillStyle = '#ff8844';
+            ctx.fill();
+            ctx.fillStyle = '#ffaa66';
+            ctx.font = '32px monospace';
+            ctx.fillText(leftScore, canvas.width/4, 50);
+            ctx.fillText(rightScore, 3*canvas.width/4, 50);
+            requestAnimationFrame(gameLoop);
+        }
+        gameLoop();
+    }
+    
+    // ==================== ДИНАМИКА ====================
+    let alcohol = 1.8, volume = 67, devil = 43;
+    setInterval(() => {
+        alcohol = Math.min(4.5, Math.max(0.5, alcohol + (Math.random() - 0.5) * 0.15));
+        volume = Math.min(120, Math.max(30, volume + (Math.random() - 0.5) * 5));
+        devil = Math.min(95, Math.max(15, devil + (Math.random() - 0.5) * 4));
+        document.getElementById('alcoholLevel').innerText = alcohol.toFixed(2);
+        document.getElementById('guitarVolume').innerText = Math.floor(volume);
+        document.getElementById('devilLaugh').innerText = Math.floor(devil);
+        let alertMsg = '';
+        if(volume > 100) alertMsg = '⚠️ ГИТАРА РВЁТСЯ! ПОРТАЛ ОТКРЫВАЕТСЯ! ⚠️';
+        else if(alcohol > 3.5) alertMsg = '🍾 ПОЛИКАРП НА МЕСТЕ. ОН СЕЙЧАС НАЧНЁТ ИГРАТЬ...';
+        document.getElementById('sensorAlert').innerHTML = alertMsg;
+    }, 3000);
+    
+    // Таймер
+    let secondsLeft = 86400;
+    setInterval(() => {
+        if(secondsLeft > 0) secondsLeft--;
+        const d = Math.floor(secondsLeft / 86400);
+        const h = Math.floor((secondsLeft % 86400) / 3600);
+        const m = Math.floor((secondsLeft % 3600) / 60);
+        const s = secondsLeft % 60;
+        document.getElementById('benderClock').innerHTML = `${d}д ${h}ч ${m}м ${s}с`;
+        if(secondsLeft === 0) document.getElementById('benderMsg').innerHTML = '🍾 ПОЛИКАРП ПРОСНУЛСЯ! ОН БЕРЁТ ГИТАРУ! 🎸';
+    }, 1000);
+    
+    // Ритуал
+    let ritualStep = 0;
+    const steps = [
+        "Шаг 1 из 7: Найди пустую бутылку портвейна. Если не пуста — допей.",
+        "Шаг 2 из 7: Настрой гитару. Если нет гитары — расчёска подойдёт.",
+        "Шаг 3 из 7: Сыграй Em — C — G — D с закрытыми глазами.",
+        "Шаг 4 из 7: Прошепчи: «Поликарп, налей и научи».",
+        "Шаг 5 из 7: Посмотри в зеркало. Если там кто-то кроме тебя — кивни.",
+        "Шаг 6 из 7: Сыграй всё громче. Соседи позвонят в полицию. Не отвлекайся.",
+        "ШАГ 7: ТЫ ТЕПЕРЬ АЛКО-АКУСТИК. ПОЛИКАРП ПРИНИМАЕТ ТЕБЯ!"
+    ];
+    document.getElementById('nextRitualStep')?.addEventListener('click', () => {
+        ritualStep = Math.min(6, ritualStep + 1);
+        document.getElementById('ritualStep').innerHTML = steps[ritualStep];
+        if(ritualStep === 6) document.getElementById('nextRitualStep').innerText = 'ТЫ ПОСВЯЩЁН';
+    });
+    
+    // Альбом
+    const songs = ["Бутылка у виска — сатана недалека", "Струна порвалась — душа продалась", "Пьяный блюз для преисподней", "Em — открытый портал"];
+    let songIdx = 0;
+    document.getElementById('playSongBtn')?.addEventListener('click', () => {
+        document.getElementById('songTitle').innerHTML = `🎸 СЕЙЧАС ИГРАЕТ: "${songs[songIdx]}" 🍾`;
+        songIdx = (songIdx + 1) % songs.length;
+        if(audioCtx && isPlaying) {
+            const riff = audioCtx.createOscillator();
+            const riffGain = audioCtx.createGain();
+            riff.type = 'sawtooth';
+            riff.frequency.value = 130 + Math.random() * 70;
+            riffGain.gain.value = 0.12;
+            riff.connect(riffGain);
+            riffGain.connect(audioCtx.destination);
+            riff.start();
+            riffGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.5);
+            riff.stop(audioCtx.currentTime + 1.5);
+        }
+    });
+    
+    // Гадание
+    const prophecies = [
+        "Если допьешь до конца — увидишь дно. Буквально. Там дверь.",
+        "Ты попробуешь повторить его рифф. На третьем аккорде к тебе придут гости.",
+        "Бросишь пить — дьявол расстроится. Продолжай. Ради науки.",
+        "После третьей рюмки ты начнёшь слышать голоса. Они подскажут правильные аккорды."
+    ];
+    document.getElementById('getProphecyBtn')?.addEventListener('click', () => {
+        let name = localStorage.getItem('cultist') || 'искатель';
+        let prophecy = prophecies[Math.floor(Math.random() * prophecies.length)];
+        document.getElementById('prophecyText').innerHTML = `🍾 ${name}, ${prophecy} 🎸`;
+    });
+    
+    // Запретный аккорд
+    document.getElementById('chordBtn')?.addEventListener('click', () => {
+        let chord = document.getElementById('chordInput').value.toLowerCase().trim();
+        if(chord === 'em' || chord === 'em7' || chord === 'e minor') {
+            document.getElementById('chordMsg').innerHTML = '⚠️ ЭТОТ АККОРД ЗНАЮТ ТОЛЬКО МЁРТВЫЕ. И ПОЛИКАРП. ПОРТАЛ ВИБРИРУЕТ... ⚠️';
+            if(audioCtx && isPlaying) {
+                const portal = audioCtx.createOscillator();
+                const pGain = audioCtx.createGain();
+                portal.type = 'square';
+                portal.frequency.value = 55;
+                pGain.gain.value = 0.15;
+                portal.connect(pGain);
+                pGain.connect(audioCtx.destination);
+                portal.start();
+                pGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.5);
+                portal.stop(audioCtx.currentTime + 1.5);
+            }
+        } else {
+            document.getElementById('chordMsg').innerHTML = '❌ НЕ ТОТ АККОРД. ПОПРОБУЙ Em. ❌';
+        }
+    });
+    
+    // Форма
+    document.getElementById('cultForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let name = document.getElementById('nameInput').value;
+        let fb = document.getElementById('formFeedback');
+        fb.innerHTML = '<i class="fas fa-spinner"></i> Поликарп настраивает гитару...';
+        setTimeout(() => {
+            fb.innerHTML = `🍾 ${name}, теперь ты в списке. Жди звонка. Буквально — звона бутылок. 🎸`;
+            localStorage.setItem('cultist', name);
+            setTimeout(() => fb.innerHTML = '', 5000);
+        }, 1500);
+    });
+    
+    // Секретная модалка
+    const modalDiv = document.createElement('div');
+    modalDiv.style.cssText = 'position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.96); z-index:10000; display:none; align-items:center; justify-content:center;';
+    modalDiv.innerHTML = `<div style="background:#1a0500; border:4px solid #cc551a; border-radius:48px; padding:40px; max-width:500px; text-align:center;"><h2 style="font-family:Creepster;">🍾 СМЕХ САТАНЫ 🎸</h2><p style="margin:20px 0;">Поликарп открыл новую бутылку и сыграл аккорд, от которого задрожали стены. Дьявол смеётся вместе с ним. Ты теперь часть этого концерта.</p><button id="closeModalBtn2" class="btn-cult">ЗАКРЫТЬ</button></div>`;
+    document.body.appendChild(modalDiv);
+    document.getElementById('revealSecretBtn')?.addEventListener('click', () => modalDiv.style.display = 'flex');
+    document.getElementById('closeModalBtn2')?.addEventListener('click', () => modalDiv.style.display = 'none');
+    
+    // Эффекты
+    document.addEventListener('mousemove', (e) => {
+        const pupils = document.querySelectorAll('.pupil');
+        pupils.forEach(pupil => {
+            const eyeRect = pupil.parentElement.getBoundingClientRect();
+            const eyeCenterX = eyeRect.left + eyeRect.width/2;
+            const eyeCenterY = eyeRect.top + eyeRect.height/2;
+            let angle = Math.atan2(e.clientY - eyeCenterY, e.clientX - eyeCenterX);
+            let dist = Math.min(10, Math.hypot(e.clientX - eyeCenterX, e.clientY - eyeCenterY) / 25);
+            pupil.style.transform = `translate(calc(-50% + ${Math.cos(angle)*dist}px), calc(-50% + ${Math.sin(angle)*dist}px))`;
+        });
+    });
+    
+    document.addEventListener('mousemove', (e) => {
+        let claw = document.createElement('div');
+        claw.className = 'claw-trail';
+        claw.style.left = e.clientX - 16 + 'px';
+        claw.style.top = e.clientY - 16 + 'px';
+        document.body.appendChild(claw);
+        setTimeout(() => claw.remove(), 650);
+    });
+    
+    setInterval(() => {
+        if(Math.random() > 0.9) {
+            let drop = document.createElement('div');
+            drop.className = 'blood-drop';
+            drop.style.left = Math.random() * window.innerWidth + 'px';
+            document.body.appendChild(drop);
+            setTimeout(() => drop.remove(), 1600);
+        }
+    }, 1500);
+    
+    let webGrow = 0;
+    setInterval(() => {
+        webGrow = Math.min(220, webGrow + 2);
+        document.getElementById('webCorner').style.width = (160 + webGrow) + 'px';
+        document.getElementById('webCorner').style.height = (160 + webGrow) + 'px';
+    }, 20000);
+    
+    let saved = localStorage.getItem('cultist');
+    if(saved) {
+        setTimeout(() => {
+            let msg = document.createElement('div');
+            msg.style.cssText = 'position:fixed; bottom:100px; left:20px; background:#2a0a02; border:2px solid #cc551a; border-radius:28px; padding:12px 20px; z-index:10000; max-width:80%;';
+            msg.innerHTML = `🍾 С ВОЗВРАЩЕНИЕМ, ${saved}. ПОЛИКАРП УЖЕ ОТКРЫЛ БУТЫЛКУ. 🎸`;
+            document.body.appendChild(msg);
+            setTimeout(() => msg.remove(), 6000);
+        }, 2000);
+    }
+    
+    console.log("%c😈🍾 ДОБРО ПОЖАЛОВАТЬ В КУЛЬТ ПОЛИКАРПА. СМЕХ САТАНЫ УЖЕ С ТОБОЙ. 🎸😈", "color:#ff5511; font-size:14px;");
+</script>
+</body>
+</html>
